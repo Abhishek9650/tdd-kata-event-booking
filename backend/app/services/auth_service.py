@@ -1,7 +1,12 @@
-
 import hashlib
 import secrets
-
+from datetime import datetime, timedelta, timezone
+from jose import jwt
+from app.core.security import (
+    SECRET_KEY,
+    ALGORITHM,
+    ACCESS_TOKEN_EXPIRE_MINUTES
+)
 
 class AuthService:
 
@@ -68,6 +73,21 @@ class AuthService:
             "email": created_user["email"]
         }
 
+    def _create_access_token(self, email):
+        expire = datetime.now(timezone.utc) + timedelta(
+            minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+        )
+
+        payload = {
+            "sub": email,
+            "exp": expire
+        }
+
+        return jwt.encode(
+            payload,
+            SECRET_KEY,
+            algorithm=ALGORITHM
+        )
     def login_user(self, email, password):
         email = email.strip().lower()
 
@@ -78,8 +98,12 @@ class AuthService:
             user["hashed_password"]
         ):
             raise ValueError("Invalid email or password")
+        
+        access_token = self._create_access_token(user["email"])
 
         return {
             "name": user["name"],
-            "email": user["email"]
+            "email": user["email"],
+            "access_token":access_token,
+            "token_type":"bearer"
         }
