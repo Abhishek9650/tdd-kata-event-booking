@@ -63,3 +63,30 @@ def test_password_is_hashed(auth_service):
     )
 
     assert stored_user["hashed_password"] != "StrongPassword123"
+
+
+def test_registration_rejects_empty_name(auth_service):
+    with pytest.raises(ValueError, match="Name is required"):
+        auth_service.register_user(
+            name="",
+            email="test@example.com",
+            password="StrongPassword123"
+        )
+
+
+def test_registration_rejects_invalid_email(auth_service):
+    with pytest.raises(ValueError, match="Invalid email"):
+        auth_service.register_user(
+            name="Abhishek",
+            email="invalid-email",
+            password="StrongPassword123"
+        )
+
+
+def test_registration_rejects_short_password(auth_service):
+    with pytest.raises(ValueError, match="at least 8 characters"):
+        auth_service.register_user(
+            name="Abhishek",
+            email="test@example.com",
+            password="123"
+        )
