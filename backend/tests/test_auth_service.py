@@ -1,8 +1,7 @@
-
 import pytest
-
 from app.services.auth_service import AuthService
-
+from jose import jwt
+from app.core.security import SECRET_KEY, ALGORITHM
 
 class FakeUserRepository:
     """A temporary repository for testing registration logic."""
@@ -129,3 +128,42 @@ def test_login_fails_with_unregistered_email(auth_service):
             password="StrongPassword123"
         )
 
+
+def test_login_returns_jwt_access_token(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    result = auth_service.login_user(
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    assert "access_token" in result
+    assert result["token_type"] == "bearer"
+
+
+def test_jwt_contains_user_identity_and_expiration(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    result = auth_service.login_user(
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    token = result["access_token"]
+
+    payload = jwt.decode(
+        token,
+        SECRET_KEY,
+        algorithms=[ALGORITHM]
+    )
+
+    assert payload["sub"] == "abhishek@example.com"
+    assert "exp" in payload
