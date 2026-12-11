@@ -90,3 +90,42 @@ def test_registration_rejects_short_password(auth_service):
             email="test@example.com",
             password="123"
         )
+
+
+def test_login_successfully(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    user = auth_service.login_user(
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    assert user["email"] == "abhishek@example.com"
+    assert user["name"] == "Abhishek"
+
+
+def test_login_fails_with_wrong_password(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    with pytest.raises(ValueError, match="Invalid email or password"):
+        auth_service.login_user(
+            email="abhishek@example.com",
+            password="WrongPassword123"
+        )
+
+
+def test_login_fails_with_unregistered_email(auth_service):
+    with pytest.raises(ValueError, match="Invalid email or password"):
+        auth_service.login_user(
+            email="unknown@example.com",
+            password="StrongPassword123"
+        )
+
