@@ -167,3 +167,45 @@ def test_jwt_contains_user_identity_and_expiration(auth_service):
 
     assert payload["sub"] == "abhishek@example.com"
     assert "exp" in payload
+
+
+from datetime import datetime, timedelta, timezone
+
+
+def test_get_current_user_with_valid_token(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    result = auth_service.login_user(
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    user = auth_service.get_current_user(result["access_token"])
+
+    assert user["email"] == "abhishek@example.com"
+    assert user["name"] == "Abhishek"
+
+
+def test_get_current_user_rejects_invalid_token(auth_service):
+    with pytest.raises(ValueError, match="Invalid or expired token"):
+        auth_service.get_current_user("invalid.token.value")
+
+
+def test_get_current_user_rejects_expired_token(auth_service):
+    expired_payload = {
+        "sub": "abhishek@example.com",
+        "exp": datetime.now(timezone.utc) - timedelta(minutes=1)
+    }
+
+    expired_token = jwt.encode(
+        expired_payload,
+        SECRET_KEY,
+        algorithm=ALGORITHM
+    )
+
+    with pytest.raises(ValueError, match="Invalid or expired token"):
+        auth_service.get_current_user(expired_token)
