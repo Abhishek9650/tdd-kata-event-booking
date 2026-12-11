@@ -107,3 +107,30 @@ class AuthService:
             "access_token":access_token,
             "token_type":"bearer"
         }
+    
+    def get_current_user(self, token):
+        try:
+            payload = jwt.decode(
+                token,
+                SECRET_KEY,
+                algorithms=[ALGORITHM]
+            )
+
+            email = payload.get("sub")
+
+            if not email:
+                raise ValueError("Invalid or expired token")
+
+            user = self.user_repository.find_by_email(email)
+
+            if not user:
+             raise ValueError("Invalid or expired token")
+
+            return {
+                "name": user["name"],
+                "email": user["email"]
+            }
+
+        except Exception:
+            raise ValueError("Invalid or expired token")
+
