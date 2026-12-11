@@ -1,0 +1,65 @@
+
+import pytest
+
+from app.services.auth_service import AuthService
+
+
+class FakeUserRepository:
+    """A temporary repository for testing registration logic."""
+
+    def __init__(self):
+        self.users = {}
+
+    def find_by_email(self, email):
+        return self.users.get(email)
+
+    def create(self, user_data):
+        self.users[user_data["email"]] = user_data
+        return user_data
+
+
+@pytest.fixture
+def auth_service():
+    repository = FakeUserRepository()
+    return AuthService(user_repository=repository)
+
+
+def test_register_user_successfully(auth_service):
+    user = auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    assert user["name"] == "Abhishek"
+    assert user["email"] == "abhishek@example.com"
+    assert "password" not in user
+
+
+def test_duplicate_email_registration_fails(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    with pytest.raises(ValueError, match="already registered"):
+        auth_service.register_user(
+            name="Another User",
+            email="abhishek@example.com",
+            password="AnotherPassword123"
+        )
+
+
+def test_password_is_hashed(auth_service):
+    user = auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    stored_user = auth_service.user_repository.find_by_email(
+        "abhishek@example.com"
+    )
+
+    assert stored_user["hashed_password"] != "StrongPassword123"
