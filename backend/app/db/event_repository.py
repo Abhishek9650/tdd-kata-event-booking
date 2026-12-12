@@ -2,6 +2,7 @@
 from datetime import datetime
 
 from bson import ObjectId
+from pymongo import ReturnDocument
 
 
 class MongoEventRepository:
@@ -57,6 +58,25 @@ class MongoEventRepository:
         updated_event = self.collection.find_one({
             "_id": object_id
         })
+
+        if not updated_event:
+            return None
+
+        return self._serialize_event(updated_event)
+
+    def add_seats(self, event_id, seats):
+        object_id = ObjectId(event_id)
+
+        updated_event = self.collection.find_one_and_update(
+            {"_id": object_id},
+            {
+                "$inc": {
+                    "total_seats": seats,
+                    "available_seats": seats
+                }
+            },
+            return_document=ReturnDocument.AFTER
+        )
 
         if not updated_event:
             return None

@@ -1,11 +1,17 @@
+
 from datetime import datetime
-from app.schemas.event_schema import EventCreateRequest
+
 from fastapi import (
     APIRouter,
     Depends,
     Query,
     HTTPException,
     status
+)
+
+from app.schemas.event_schema import (
+    EventCreateRequest,
+    AddSeatsRequest
 )
 
 from app.api.dependencies import (
@@ -78,6 +84,7 @@ def create_event(
             detail=str(error)
         )
 
+
 @router.put("/events/{event_id}")
 def update_event(
     event_id: str,
@@ -106,6 +113,7 @@ def update_event(
             detail=str(error)
         )
 
+
 @router.delete("/events/{event_id}")
 def delete_event(
     event_id: str,
@@ -125,6 +133,35 @@ def delete_event(
             )
 
         return {"message": "Event deleted successfully"}
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+
+@router.post("/events/{event_id}/add-seats")
+def add_seats(
+    event_id: str,
+    request: AddSeatsRequest,
+    event_service: EventService = Depends(get_event_service),
+    current_user: dict = Depends(require_admin)
+):
+    try:
+        result = event_service.add_seats(
+            event_id=event_id,
+            seats=request.seats,
+            current_user=current_user
+        )
+
+        if result is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Event not found"
+            )
+
+        return result
 
     except ValueError as error:
         raise HTTPException(

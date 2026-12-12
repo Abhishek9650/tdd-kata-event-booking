@@ -94,6 +94,9 @@ function AdminDashboard({ events, onRefresh }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("success");
+  const [addingSeatsEvent, setAddingSeatsEvent] = useState(null);
+  const [seatsToAdd, setSeatsToAdd] = useState("1");
+  const [addingSeatsLoading, setAddingSeatsLoading] = useState(false);
 
   const resetForm = () => {
     setForm(emptyForm);
@@ -210,6 +213,41 @@ function AdminDashboard({ events, onRefresh }) {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleAddSeats = async (e) => {
+    e.preventDefault();
+
+    const seats = Number(seatsToAdd);
+
+    if (!Number.isInteger(seats) || seats < 1) {
+      setMessageType("danger");
+      setMessage("Please enter a positive whole number of seats.");
+      return;
+    }
+
+    try {
+      setAddingSeatsLoading(true);
+      setMessage("");
+
+      await api.post(`/events/${addingSeatsEvent.id}/add-seats`, {
+        seats,
+      });
+
+      setMessageType("success");
+      setMessage(`${seats} seats added successfully to ${addingSeatsEvent.name}!`);
+      setAddingSeatsEvent(null);
+      setSeatsToAdd("1");
+      await onRefresh();
+    } catch (err) {
+      setMessageType("danger");
+      setMessage(
+        err.response?.data?.detail ||
+          "Unable to add seats. Please try again."
+      );
+    } finally {
+      setAddingSeatsLoading(false);
     }
   };
 
@@ -431,7 +469,21 @@ function AdminDashboard({ events, onRefresh }) {
                         </td>
 
                         <td>
-                          <div className="d-flex gap-2">
+                          <div className="d-flex gap-2 flex-wrap">
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-success"
+                              title="Add seats"
+                              onClick={() => {
+                                setAddingSeatsEvent(event);
+                                setSeatsToAdd("1");
+                                setMessage("");
+                              }}
+                              disabled={loading || addingSeatsLoading}
+                            >
+                              <Plus size={15} />
+                            </button>
+
                             <button
                               type="button"
                               className="btn btn-sm btn-outline-primary"
@@ -470,6 +522,70 @@ function AdminDashboard({ events, onRefresh }) {
           </div>
         </div>
       </div>
+
+      {/* ADD SEATS MODAL */}
+      {addingSeatsEvent && (
+        <div className="auth-overlay">
+          <div className="auth-card">
+            <button
+              type="button"
+              className="auth-close"
+              onClick={() => setAddingSeatsEvent(null)}
+              disabled={addingSeatsLoading}
+              aria-label="Close"
+            >
+              ×
+            </button>
+
+            <h3 className="fw-bold mb-2">Add More Seats</h3>
+            <p className="text-secondary mb-3">
+              Event: <strong>{addingSeatsEvent.name}</strong>
+            </p>
+
+            <div className="bg-light rounded p-3 mb-3">
+              <div className="d-flex justify-content-between">
+                <span>Total seats</span>
+                <strong>{addingSeatsEvent.total_seats}</strong>
+              </div>
+              <div className="d-flex justify-content-between mt-2">
+                <span>Available seats</span>
+                <strong>{addingSeatsEvent.available_seats}</strong>
+              </div>
+            </div>
+
+            <form onSubmit={handleAddSeats}>
+              <div className="mb-3">
+                <label className="form-label fw-semibold">
+                  Number of additional seats
+                </label>
+                <input
+                  type="number"
+                  className="form-control"
+                  min="1"
+                  step="1"
+                  value={seatsToAdd}
+                  onChange={(e) => setSeatsToAdd(e.target.value)}
+                  disabled={addingSeatsLoading}
+                  required
+                  autoFocus
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-success w-100 py-2"
+                disabled={
+                  addingSeatsLoading ||
+                  !Number.isInteger(Number(seatsToAdd)) ||
+                  Number(seatsToAdd) < 1
+                }
+              >
+                {addingSeatsLoading ? "Adding seats..." : "Add Seats"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

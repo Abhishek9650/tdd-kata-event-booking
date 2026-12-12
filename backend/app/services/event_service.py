@@ -54,6 +54,19 @@ class EventService:
 
         return self.event_repository.delete(event_id)
 
+    def add_seats(self, event_id, seats, current_user):
+        if current_user.get("role") != "admin":
+            raise ValueError("Admin access required")
+
+        if (
+            not isinstance(seats, int)
+            or isinstance(seats, bool)
+            or seats < 1
+        ):
+            raise ValueError("Seats must be a positive integer")
+
+        return self.event_repository.add_seats(event_id, seats)
+
     def list_upcoming_events(self):
         return self.event_repository.find_upcoming()
 

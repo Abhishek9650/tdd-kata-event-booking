@@ -150,3 +150,27 @@ def test_delete_event_from_database():
     })
 
     assert result is True
+
+def test_create_event_rejects_duplicate_event_code():
+    collection = MagicMock()
+    collection.insert_one.side_effect = Exception(
+        "Duplicate event code"
+    )
+
+    repository = MongoEventRepository(collection)
+
+    event_data = {
+        "event_code": "EVT001",
+        "name": "Music Festival",
+        "venue": "Delhi",
+        "category": "Music",
+        "price": 500,
+        "total_seats": 100,
+        "available_seats": 100
+    }
+
+    try:
+        repository.create(event_data)
+        assert False, "Expected duplicate event code error"
+    except Exception as error:
+        assert str(error) == "Duplicate event code"

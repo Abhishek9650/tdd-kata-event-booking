@@ -24,3 +24,7 @@ class EventResponse(BaseModel):
     price: float
     total_seats: int
     available_seats: int
+
+
+class AddSeatsRequest(BaseModel):
+    seats: int = Field(gt=0)
