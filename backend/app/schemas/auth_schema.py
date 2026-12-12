@@ -16,6 +16,7 @@ class LoginRequest(BaseModel):
 class UserResponse(BaseModel):
     name: str
     email: EmailStr
+    role: str = "user"
 
 
 class TokenResponse(BaseModel):

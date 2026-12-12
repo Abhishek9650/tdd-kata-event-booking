@@ -1,7 +1,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.api.dependencies import get_auth_service
+from app.api.dependencies import get_auth_service, get_current_user
 from app.schemas.auth_schema import (
     RegisterRequest,
     LoginRequest,
@@ -35,10 +35,7 @@ def register(
         )
 
 
-@router.post(
-    "/login",
-    response_model=TokenResponse
-)
+@router.post("/login", response_model=TokenResponse)
 def login(
     request: LoginRequest,
     auth_service: AuthService = Depends(get_auth_service)
@@ -53,3 +50,10 @@ def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
+
+
+@router.get("/me", response_model=UserResponse)
+def get_me(
+    current_user: dict = Depends(get_current_user)
+):
+    return current_user

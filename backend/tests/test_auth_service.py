@@ -209,3 +209,34 @@ def test_get_current_user_rejects_expired_token(auth_service):
 
     with pytest.raises(ValueError, match="Invalid or expired token"):
         auth_service.get_current_user(expired_token)
+
+
+def test_new_user_gets_regular_user_role(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    stored_user = auth_service.user_repository.find_by_email(
+        "abhishek@example.com"
+    )
+
+    assert stored_user["role"] == "user"
+
+
+def test_get_current_user_returns_role(auth_service):
+    auth_service.register_user(
+        name="Abhishek",
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    result = auth_service.login_user(
+        email="abhishek@example.com",
+        password="StrongPassword123"
+    )
+
+    user = auth_service.get_current_user(result["access_token"])
+
+    assert user["role"] == "user"

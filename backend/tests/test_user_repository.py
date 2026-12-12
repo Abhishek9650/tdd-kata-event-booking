@@ -1,7 +1,7 @@
 
 import pytest
 
-from app.db.user_Repository import MongoUserRepository
+from app.db.user_repository import MongoUserRepository
 
 
 class FakeCollection:

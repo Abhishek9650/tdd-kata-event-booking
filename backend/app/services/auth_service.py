@@ -1,12 +1,16 @@
+
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
+
 from jose import jwt
+
 from app.core.security import (
     SECRET_KEY,
     ALGORITHM,
     ACCESS_TOKEN_EXPIRE_MINUTES
 )
+
 
 class AuthService:
 
@@ -63,7 +67,8 @@ class AuthService:
         user_data = {
             "name": name,
             "email": email,
-            "hashed_password": hashed_password
+            "hashed_password": hashed_password,
+            "role": "user"
         }
 
         created_user = self.user_repository.create(user_data)
@@ -88,6 +93,7 @@ class AuthService:
             SECRET_KEY,
             algorithm=ALGORITHM
         )
+
     def login_user(self, email, password):
         email = email.strip().lower()
 
@@ -98,16 +104,16 @@ class AuthService:
             user["hashed_password"]
         ):
             raise ValueError("Invalid email or password")
-        
+
         access_token = self._create_access_token(user["email"])
 
         return {
             "name": user["name"],
             "email": user["email"],
-            "access_token":access_token,
-            "token_type":"bearer"
+            "access_token": access_token,
+            "token_type": "bearer"
         }
-    
+
     def get_current_user(self, token):
         try:
             payload = jwt.decode(
@@ -124,13 +130,13 @@ class AuthService:
             user = self.user_repository.find_by_email(email)
 
             if not user:
-             raise ValueError("Invalid or expired token")
+                raise ValueError("Invalid or expired token")
 
             return {
                 "name": user["name"],
-                "email": user["email"]
+                "email": user["email"],
+                "role": user.get("role", "user")
             }
 
         except Exception:
             raise ValueError("Invalid or expired token")
-

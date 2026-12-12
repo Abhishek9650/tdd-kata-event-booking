@@ -28,6 +28,32 @@ class EventService:
 
         return self.event_repository.create(event)
 
+    def update_event(self, event_id, event_data, current_user):
+        if current_user.get("role") != "admin":
+            raise ValueError("Admin access required")
+
+        event = event_data.copy()
+
+        if "price" in event and event["price"] < 0:
+            raise ValueError("Price cannot be negative")
+
+        if "total_seats" in event and event["total_seats"] < 1:
+            raise ValueError("At least one seat is required")
+
+        # Convert date string into datetime before saving
+        if "date" in event and isinstance(event["date"], str):
+            event["date"] = datetime.fromisoformat(
+                event["date"].replace("Z", "+00:00")
+            )
+
+        return self.event_repository.update(event_id, event)
+
+    def delete_event(self, event_id, current_user):
+        if current_user.get("role") != "admin":
+            raise ValueError("Admin access required")
+
+        return self.event_repository.delete(event_id)
+
     def list_upcoming_events(self):
         return self.event_repository.find_upcoming()
 
