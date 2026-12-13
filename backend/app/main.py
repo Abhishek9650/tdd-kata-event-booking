@@ -16,9 +16,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Frontend URLs allowed to communicate with the backend.
-# During local development, this defaults to Vite's URL.
-# On Render, configure FRONTEND_URL with your deployed Vercel URL.
 frontend_urls = os.getenv(
     "FRONTEND_URL",
     "http://localhost:5173"
@@ -36,21 +33,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Authentication routes
 app.include_router(
     auth_routes.router,
     prefix="/api/auth",
     tags=["Authentication"]
 )
 
-# Event routes
 app.include_router(
     event_routes.router,
     prefix="/api",
     tags=["Events"]
 )
 
-# Booking routes
 app.include_router(
     booking_routes.router,
     prefix="/api",
