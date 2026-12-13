@@ -679,51 +679,62 @@ function App() {
     setBookingSuccess(false);
   };
 
-  // Confirm ticket booking
-  const confirmBooking = async () => {
-    if (!selectedEvent) return;
 
-    const tickets = Number(ticketCount);
+// Confirm ticket booking
+const confirmBooking = async () => {
+  if (!selectedEvent) return;
 
-    if (
-      !Number.isInteger(tickets) ||
-      tickets < 1 ||
-      tickets > selectedEvent.available_seats
-    ) {
-      setBookingMessage("Please enter a valid number of tickets.");
-      return;
-    }
+  const tickets = Number(ticketCount);
 
-    try {
-      setBookingLoading(true);
+  if (
+    !Number.isInteger(tickets) ||
+    tickets < 1 ||
+    tickets > selectedEvent.available_seats
+  ) {
+    setBookingMessage("Please enter a valid number of tickets.");
+    return;
+  }
+
+  try {
+    setBookingLoading(true);
+    setBookingMessage("");
+    setBookingSuccess(false);
+
+    await api.post(
+      `/bookings/events/${selectedEvent.id}/book`,
+      { tickets }
+    );
+
+    setBookingSuccess(true);
+    setBookingMessage("Booking confirmed successfully!");
+
+    // Refresh event availability
+    await fetchEvents();
+
+    // Refresh My Bookings
+    window.dispatchEvent(
+      new Event("snapseat:booking-updated")
+    );
+
+    // Close the booking modal after success
+    setTimeout(() => {
+      setSelectedEvent(null);
       setBookingMessage("");
-
-      await api.post(
-        `/bookings/events/${selectedEvent.id}/book`,
-        { tickets }
-      );
-
-      setBookingSuccess(true);
-      setBookingMessage("Booking confirmed successfully!");
-
-      await fetchEvents();
-
-      setTimeout(() => {
-        setSelectedEvent(null);
-        setBookingMessage("");
-        setBookingSuccess(false);
-      }, 1800);
-    } catch (err) {
       setBookingSuccess(false);
+    }, 1800);
 
-      setBookingMessage(
-        err.response?.data?.detail ||
-          "Booking failed. Please try again."
-      );
-    } finally {
-      setBookingLoading(false);
-    }
-  };
+  } catch (err) {
+    setBookingSuccess(false);
+
+    setBookingMessage(
+      err.response?.data?.detail ||
+      "Booking failed. Please try again."
+    );
+
+  } finally {
+    setBookingLoading(false);
+  }
+};
 
   // Logout function
   const handleLogout = () => {

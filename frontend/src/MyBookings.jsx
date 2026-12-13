@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   Ticket,
   CalendarDays,
@@ -21,26 +21,50 @@ function MyBookings() {
   const [message, setMessage] = useState("");
   const [cancellingId, setCancellingId] = useState(null);
 
-  const fetchBookings = async () => {
+  // Fetch the latest bookings from the backend
+  const fetchBookings = useCallback(async (showLoader = true) => {
     try {
-      setLoading(true);
+      if (showLoader) setLoading(true);
       setError("");
 
       const response = await api.get("/bookings/me");
-      setBookings(Array.isArray(response.data) ? response.data : []);
+
+      setBookings(
+        Array.isArray(response.data) ? response.data : []
+      );
     } catch (err) {
       setError(
-        err.response?.data?.detail || "Unable to load your bookings."
+        err.response?.data?.detail ||
+          "Unable to load your bookings."
       );
     } finally {
-      setLoading(false);
+      if (showLoader) setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchBookings();
   }, []);
 
+  // Initial load + automatic refresh after a successful booking
+  useEffect(() => {
+    fetchBookings();
+
+    const handleBookingUpdate = () => {
+      setMessage("Your bookings have been updated.");
+      fetchBookings(false);
+    };
+
+    window.addEventListener(
+      "snapseat:booking-updated",
+      handleBookingUpdate
+    );
+
+    return () => {
+      window.removeEventListener(
+        "snapseat:booking-updated",
+        handleBookingUpdate
+      );
+    };
+  }, [fetchBookings]);
+
+  // Cancel a booking
   const cancelBooking = async (bookingId) => {
     const confirmed = window.confirm(
       "Are you sure you want to cancel this booking?"
@@ -55,10 +79,13 @@ function MyBookings() {
       await api.patch(`/bookings/${bookingId}/cancel`);
 
       setMessage("Your booking has been cancelled successfully.");
-      await fetchBookings();
 
-      // Refresh event availability after cancellation.
-      setTimeout(() => window.location.reload(), 1200);
+      // Refresh bookings and event availability without reloading the page
+      await fetchBookings(false);
+
+      window.dispatchEvent(
+        new Event("snapseat:booking-updated")
+      );
     } catch (err) {
       setMessage(
         err.response?.data?.detail ||
@@ -107,7 +134,7 @@ function MyBookings() {
 
           <button
             className="bookings-refresh"
-            onClick={fetchBookings}
+            onClick={() => fetchBookings()}
             disabled={loading}
           >
             <RefreshCw
@@ -228,7 +255,9 @@ function MyBookings() {
                         <span>Tickets booked</span>
                         <strong>
                           {booking.tickets}{" "}
-                          {booking.tickets === 1 ? "ticket" : "tickets"}
+                          {booking.tickets === 1
+                            ? "ticket"
+                            : "tickets"}
                         </strong>
                       </div>
                     </div>
