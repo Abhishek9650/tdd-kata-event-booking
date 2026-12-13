@@ -756,15 +756,16 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* NAVBAR */}
-      <nav className="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      {/* PREMIUM SNAPSEAT NAVBAR */}
+      <nav className="ss-navbar navbar navbar-expand-lg">
         <div className="container">
-          <a className="navbar-brand fw-bold fs-3" href="#">
-            <span className="brand-icon">E</span> Eventify
+          <a className="navbar-brand ss-brand" href="#home" aria-label="SnapSeat home">
+            <span className="ss-brand-mark"><Ticket size={22} strokeWidth={2.5} /></span>
+            <span>Snap<span>Seat</span></span>
           </a>
 
           <button
-            className="navbar-toggler"
+            className="navbar-toggler ss-toggler"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#mainNavbar"
@@ -776,92 +777,99 @@ function App() {
           </button>
 
           <div className="collapse navbar-collapse" id="mainNavbar">
-            <div className="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-              <a className="nav-link active" href="#events">
-                Explore Events
-              </a>
-
-              <a className="nav-link" href="#events">
-                Categories
-              </a>
-
-              {currentUser && (
-                <a className="nav-link" href="#my-bookings">
-                  My Bookings
-                </a>
-              )}
-
-              {isAdmin && (
-                <a className="nav-link fw-semibold text-primary" href="#admin-dashboard">
-                  <LayoutDashboard size={16} className="me-1" />
-                  Admin Dashboard
-                </a>
-              )}
-
+            <div className="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+              <a className="nav-link" href="#home">Home</a>
+              <a className="nav-link" href="#events">Events</a>
+              <a className="nav-link" href="#categories">Categories</a>
+              {currentUser && <a className="nav-link" href="#my-bookings">My Bookings</a>}
+              {isAdmin && <a className="nav-link" href="#admin-dashboard"><LayoutDashboard size={15} className="me-1" /> Admin</a>}
               {currentUser ? (
-                <div className="d-flex align-items-center gap-2">
-                  <span className="fw-semibold">
-                    <User size={17} className="me-1" />
-                    {currentUser.name || currentUser.email}
-                  </span>
-
-                  <button
-                    className="btn btn-outline-dark rounded-pill px-3"
-                    onClick={handleLogout}
-                  >
-                    <LogOut size={15} className="me-1" />
-                    Logout
-                  </button>
+                <div className="d-flex align-items-center gap-2 ss-account">
+                  <span className="ss-user-name"><User size={16} className="me-1" />{currentUser.name || currentUser.email}</span>
+                  <button className="ss-button ss-button-outline" onClick={handleLogout}><LogOut size={15} className="me-1" /> Logout</button>
                 </div>
               ) : (
-                <button
-                  className="btn btn-dark px-4 rounded-pill"
-                  onClick={() => setShowAuth(true)}
-                >
-                  <User size={17} className="me-2" />
-                  Login
-                </button>
+                <button className="ss-button ss-button-outline" onClick={() => setShowAuth(true)}>Login</button>
               )}
+              {!currentUser && <a className="ss-button ss-button-primary" href="#events">Get Started <ArrowRight size={16} /></a>}
             </div>
           </div>
         </div>
       </nav>
 
-      {/* HERO SECTION */}
-      <section className="hero-section">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-7">
-              <span className="hero-label">
-                YOUR NEXT EXPERIENCE STARTS HERE
-              </span>
-
-              <h1 className="hero-title">
-                Discover Events.
-                <br />
-                Create <span>Memories.</span>
-              </h1>
-
-              <p className="hero-description">
-                Find amazing events around you and book your tickets
-                effortlessly. Your next unforgettable experience awaits.
-              </p>
-
-              <a
-                href="#events"
-                className="btn btn-primary btn-lg rounded-pill px-4"
-              >
-                Explore Events
-                <ArrowRight size={18} className="ms-2" />
-              </a>
-            </div>
-
-            <div className="col-lg-5 text-center mt-5 mt-lg-0">
-              <div className="hero-art">
-                <Ticket size={110} strokeWidth={1.2} />
-                <div className="hero-art-text">LIVE YOUR MOMENT</div>
+      {/* PREMIUM HERO */}
+      <section className="ss-hero" id="home">
+        <div className="ss-glow ss-glow-one"></div>
+        <div className="ss-glow ss-glow-two"></div>
+        <div className="container ss-hero-inner">
+          <div className="row align-items-center gy-5">
+            <div className="col-lg-6 ss-hero-copy">
+              <div className="ss-eyebrow"><span className="ss-live-dot"></span> BOOK EVENTS. LIVE EXPERIENCES.</div>
+              <h1>Your Moment.<br />Your <span>Seat.</span></h1>
+              <p>Discover amazing events, book your tickets in seconds, and create unforgettable memories.</p>
+              <div className="d-flex flex-wrap gap-3 ss-hero-actions">
+                <a href="#events" className="ss-button ss-button-primary ss-button-large">Explore Events <ArrowRight size={18} /></a>
+                <a href="#why-snapseat" className="ss-button ss-button-outline ss-button-large"><Ticket size={17} /> How It Works</a>
+              </div>
+              <div className="ss-benefits" id="why-snapseat">
+                <span><Ticket size={17} /> Instant Booking</span>
+                <span><ShieldCheck size={18} /> Secure Accounts</span>
+                <span><CalendarDays size={17} /> Live Availability</span>
               </div>
             </div>
+            <div className="col-lg-6">
+              <div className="ss-ticket-stage" aria-label="SnapSeat event ticket illustration">
+                <div className="ss-orbit ss-orbit-one"></div>
+                <div className="ss-orbit ss-orbit-two"></div>
+                <div className="ss-ticket-glow"></div>
+                <div className="ss-ticket-visual">
+                  <div className="ss-ticket-photo">
+                    <div className="ss-stage-lights"></div>
+                    <div className="ss-crowd">✦　✦　✦　✦　✦</div>
+                    <span className="ss-ticket-caption">MAKE IT A NIGHT TO REMEMBER</span>
+                  </div>
+                  <div className="ss-ticket-stub">
+                    <span className="ss-stub-brand">SnapSeat</span>
+                    <div className="ss-qr-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <small>ADMIT ONE</small>
+                  </div>
+                </div>
+                <div className="ss-float-tag"><span className="ss-live-dot"></span> Your next experience awaits</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="ss-stats row g-0">
+            <div className="col-6 col-lg-3 ss-stat"><CalendarDays /><div><strong>{events.length}+</strong><span>Events listed</span></div></div>
+            <div className="col-6 col-lg-3 ss-stat"><Ticket /><div><strong>{events.reduce((sum, event) => sum + Number(event.available_seats || 0), 0)}+</strong><span>Seats available</span></div></div>
+            <div className="col-6 col-lg-3 ss-stat"><MapPin /><div><strong>{new Set(events.map(event => event.venue).filter(Boolean)).size}+</strong><span>Venues</span></div></div>
+            <div className="col-6 col-lg-3 ss-stat"><ShieldCheck /><div><strong>Easy</strong><span>Secure booking</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      {/* EVENT CATEGORIES */}
+      <section className="ss-category-section" id="categories">
+        <div className="container">
+          <div className="ss-section-heading text-center">
+            <span className="ss-section-kicker">EXPLORE BY CATEGORY</span>
+            <h2>Find Events You’ll Love</h2>
+            <p>From tech talks to music nights, discover experiences that match your vibe.</p>
+          </div>
+          <div className="row g-3 ss-category-grid">
+            {[
+              { name: "Technology", icon: Code, style: "technology" },
+              { name: "Music", icon: Music, style: "music" },
+              { name: "Sports", icon: Trophy, style: "sports" },
+              { name: "Arts & Culture", icon: Palette, style: "arts" },
+            ].map(({ name, icon: CategoryIcon, style }) => (
+              <div className="col-6 col-md-3" key={name}>
+                <button className={`ss-category-tile ${style}`} onClick={() => { setCategory(name === "Arts & Culture" ? "Arts" : name); document.getElementById("events")?.scrollIntoView({ behavior: "smooth" }); }}>
+                  <CategoryIcon size={29} />
+                  <span>{name}</span>
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -875,11 +883,11 @@ function App() {
       )}
 
       {/* EVENTS SECTION */}
-      <main className="container py-5" id="events">
+      <main className="container ss-events-section py-5" id="events">
         <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
           <div>
-            <p className="section-subtitle">FIND YOUR EXPERIENCE</p>
-            <h2 className="section-title">Explore Events</h2>
+            <p className="ss-section-kicker">FEATURED EXPERIENCES</p>
+            <h2 className="ss-events-title">Upcoming Events</h2>
           </div>
 
           <span className="text-secondary">
@@ -890,7 +898,7 @@ function App() {
         </div>
 
         {/* SEARCH AND FILTER */}
-        <div className="search-panel shadow-sm p-3 mb-4">
+        <div className="search-panel ss-search-panel shadow-sm p-3 mb-4">
           <div className="row g-3 align-items-center">
             <div className="col-lg-8">
               <div className="search-input">
@@ -958,9 +966,9 @@ function App() {
               const EventIcon = style.icon;
 
               return (
-                <div className="col-md-6 col-lg-3" key={event.id}>
-                  <div className="event-card h-100">
-                    <div className={`event-art ${style.color}`}>
+                <div className="col-md-6 col-lg-4" key={event.id}>
+                  <div className="event-card ss-event-card h-100">
+                    <div className={`event-art ss-event-art ${style.color}`}>
                       <EventIcon size={65} strokeWidth={1.3} />
 
                       <span className="event-category">
@@ -968,7 +976,7 @@ function App() {
                       </span>
                     </div>
 
-                    <div className="p-3">
+                    <div className="ss-event-info p-3 p-lg-4">
                       <h5 className="fw-bold mb-3">
                         {event.name}
                       </h5>
@@ -995,7 +1003,7 @@ function App() {
                         </div>
 
                         <button
-                          className="btn btn-primary rounded-pill px-3"
+                          className="ss-button ss-button-primary ss-book-button"
                           disabled={!event.available_seats}
                           onClick={() => openBooking(event)}
                         >
@@ -1037,8 +1045,8 @@ function App() {
       {/* FOOTER */}
       <footer className="footer-section py-4">
         <div className="container d-flex flex-wrap justify-content-between gap-2">
-          <strong>Eventify</strong>
-          <span>© 2026 Eventify. All rights reserved.</span>
+          <strong className="ss-footer-brand"><Ticket size={18} /> SnapSeat</strong>
+          <span>© 2026 SnapSeat. All rights reserved.</span>
         </div>
       </footer>
 

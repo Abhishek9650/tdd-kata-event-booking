@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Ticket, X, ArrowRight, Sparkles } from "lucide-react";
 import api from "./api";
 import "./Auth.css";
 
@@ -25,28 +26,21 @@ function Auth({ onLogin, onClose }) {
         });
       }
 
-      // Step 1: Login and receive JWT
       const loginResponse = await api.post("/auth/login", {
         email,
         password,
       });
 
       const token = loginResponse.data.access_token;
-
-      // Step 2: Save token before requesting protected endpoint
       localStorage.setItem("access_token", token);
 
-      // Step 3: Retrieve actual user details and role from backend
       const userResponse = await api.get("/auth/me");
       const user = userResponse.data;
 
-      // Step 4: Save user details
       localStorage.setItem("user", JSON.stringify(user));
 
-      // Step 5: Update React application
       onLogin(user);
       onClose();
-
     } catch (err) {
       localStorage.removeItem("access_token");
       localStorage.removeItem("user");
@@ -61,93 +55,132 @@ function Auth({ onLogin, onClose }) {
   };
 
   return (
-    <div className="auth-overlay">
-      <div className="auth-card">
+    <div className="auth-overlay" onMouseDown={onClose}>
+      <div
+        className="auth-card"
+        onMouseDown={(e) => e.stopPropagation()}
+      >
         <button
           className="auth-close"
           onClick={onClose}
           aria-label="Close"
+          type="button"
         >
-          ×
+          <X size={21} />
         </button>
 
-        <h3 className="fw-bold mb-2">
-          {isRegister ? "Create Account" : "Welcome Back"}
-        </h3>
+        <div className="auth-brand">
+          <div className="auth-brand-icon">
+            <Ticket size={25} />
+          </div>
+          <span>SnapSeat</span>
+        </div>
 
-        <p className="text-secondary mb-4">
-          {isRegister
-            ? "Register to discover and book events."
-            : "Login to continue to Eventify."}
-        </p>
+        <div className="auth-heading">
+          <div className="auth-eyebrow">
+            <Sparkles size={14} />
+            YOUR NEXT EXPERIENCE STARTS HERE
+          </div>
 
-        <form onSubmit={handleSubmit}>
+          <h2>
+            {isRegister ? (
+              <>Create your <span>account.</span></>
+            ) : (
+              <>Welcome <span>back.</span></>
+            )}
+          </h2>
+
+          <p>
+            {isRegister
+              ? "Join SnapSeat and discover experiences worth remembering."
+              : "Sign in to discover events and pick up where you left off."}
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="auth-form">
           {isRegister && (
-            <div className="mb-3">
-              <label className="form-label">Full Name</label>
+            <div className="auth-field">
+              <label htmlFor="auth-name">Full name</label>
               <input
-                className="form-control"
+                id="auth-name"
+                type="text"
+                placeholder="Enter your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
                 required
               />
             </div>
           )}
 
-          <div className="mb-3">
-            <label className="form-label">Email Address</label>
+          <div className="auth-field">
+            <label htmlFor="auth-email">Email address</label>
             <input
+              id="auth-email"
               type="email"
-              className="form-control"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               required
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Password</label>
+          <div className="auth-field">
+            <label htmlFor="auth-password">Password</label>
             <input
+              id="auth-password"
               type="password"
-              className="form-control"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               minLength={8}
+              autoComplete={isRegister ? "new-password" : "current-password"}
               required
             />
           </div>
 
           {error && (
-            <div className="alert alert-danger">{error}</div>
+            <div className="auth-error" role="alert">
+              {error}
+            </div>
           )}
 
           <button
             type="submit"
-            className="btn btn-primary w-100 py-2"
+            className="auth-submit"
             disabled={loading}
           >
-            {loading
-              ? "Please wait..."
-              : isRegister
-                ? "Create Account"
-                : "Login"}
+            <span>
+              {loading
+                ? "Please wait..."
+                : isRegister
+                  ? "Create Account"
+                  : "Sign In"}
+            </span>
+            {!loading && <ArrowRight size={19} />}
           </button>
         </form>
 
-        <p className="text-center mt-4 mb-0">
+        <div className="auth-switch">
           {isRegister
             ? "Already have an account?"
-            : "Don't have an account?"}{" "}
+            : "New to SnapSeat?"}
+
           <button
-            className="btn btn-link p-0"
+            type="button"
             onClick={() => {
               setIsRegister(!isRegister);
               setError("");
             }}
           >
-            {isRegister ? "Login" : "Register"}
+            {isRegister ? "Sign in" : "Create account"}
           </button>
-        </p>
+        </div>
+
+        <div className="auth-bottom">
+          YOUR MOMENT. YOUR SEAT. YOUR EXPERIENCE.
+        </div>
       </div>
     </div>
   );
