@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock3,
   Receipt,
+  Sparkles,
 } from "lucide-react";
 import api from "./api";
 import "./MyBookings.css";
@@ -60,7 +61,8 @@ function MyBookings() {
       setTimeout(() => window.location.reload(), 1200);
     } catch (err) {
       setMessage(
-        err.response?.data?.detail || "Unable to cancel this booking."
+        err.response?.data?.detail ||
+          "Unable to cancel this booking."
       );
     } finally {
       setCancellingId(null);
@@ -72,7 +74,9 @@ function MyBookings() {
 
     const parsed = new Date(date);
 
-    if (Number.isNaN(parsed.getTime())) return "Date unavailable";
+    if (Number.isNaN(parsed.getTime())) {
+      return "Date unavailable";
+    }
 
     return parsed.toLocaleString("en-IN", {
       dateStyle: "medium",
@@ -83,12 +87,21 @@ function MyBookings() {
   return (
     <section className="my-bookings-section" id="my-bookings">
       <div className="container">
+
+        {/* SECTION HEADER */}
         <div className="my-bookings-header">
           <div>
-            <span className="bookings-eyebrow">YOUR SNAPSEAT ACCOUNT</span>
-            <h2 className="bookings-heading">My Bookings</h2>
+            <span className="bookings-eyebrow">
+              <Sparkles size={14} />
+              YOUR SNAPSEAT ACCOUNT
+            </span>
+
+            <h2 className="bookings-heading">
+              My <span>Bookings.</span>
+            </h2>
+
             <p className="bookings-description">
-              All your event tickets, together in one place.
+              Your favourite experiences, all in one place.
             </p>
           </div>
 
@@ -97,55 +110,77 @@ function MyBookings() {
             onClick={fetchBookings}
             disabled={loading}
           >
-            <RefreshCw size={17} className={loading ? "spin-icon" : ""} />
+            <RefreshCw
+              size={17}
+              className={loading ? "spin-icon" : ""}
+            />
             <span>Refresh</span>
           </button>
         </div>
 
+        {/* SUCCESS MESSAGE */}
         {message && (
           <div className="booking-notice">
+            <CheckCircle2 size={18} />
             {message}
           </div>
         )}
 
+        {/* LOADING */}
         {loading && (
           <div className="bookings-loading">
-            <div className="spinner-border text-primary" role="status" />
+            <div className="spinner-border" role="status" />
             <p>Loading your tickets...</p>
           </div>
         )}
 
+        {/* ERROR */}
         {!loading && error && (
-          <div className="bookings-error">{error}</div>
+          <div className="bookings-error">
+            <XCircle size={19} />
+            {error}
+          </div>
         )}
 
+        {/* EMPTY STATE */}
         {!loading && !error && bookings.length === 0 && (
           <div className="bookings-empty">
             <div className="empty-ticket-icon">
               <Ticket size={38} />
             </div>
+
             <h3>No bookings yet</h3>
+
             <p>
-              Your next great experience is waiting. Explore events and
-              book your first ticket!
+              Your next great experience is waiting.
+              Explore events and book your first ticket!
             </p>
           </div>
         )}
 
+        {/* BOOKING LIST */}
         {!loading && !error && bookings.length > 0 && (
           <>
             <div className="booking-count">
               <span>
-                {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
+                {bookings.length}{" "}
+                {bookings.length === 1 ? "booking" : "bookings"}
               </span>
+
               <span className="booking-count-dot" />
+
               <span>Your ticket collection</span>
             </div>
 
             <div className="row g-4">
               {bookings.map((booking) => (
-                <div className="col-md-6 col-xl-4" key={booking.id}>
+                <div
+                  className="col-md-6 col-xl-4"
+                  key={booking.id}
+                >
                   <article className="snap-booking-card">
+
+                    {/* CARD HEADER */}
                     <div className="booking-card-top">
                       <div className="booking-ticket-icon">
                         <Ticket size={24} />
@@ -163,50 +198,70 @@ function MyBookings() {
                         ) : (
                           <XCircle size={14} />
                         )}
+
                         {booking.status}
                       </span>
                     </div>
 
+                    {/* EVENT NAME */}
                     <h3 className="booking-event-name">
                       {booking.event_name || "Event booking"}
                     </h3>
 
+                    {/* BOOKING DATE */}
                     <div className="booking-detail">
-                      <CalendarDays size={17} />
+                      <CalendarDays size={18} />
+
                       <div>
                         <span>Booking date</span>
-                        <strong>{formatDate(booking.booking_date)}</strong>
-                      </div>
-                    </div>
-
-                    <div className="booking-detail">
-                      <Ticket size={17} />
-                      <div>
-                        <span>Tickets booked</span>
                         <strong>
-                          {booking.tickets} {booking.tickets === 1 ? "ticket" : "tickets"}
+                          {formatDate(booking.booking_date)}
                         </strong>
                       </div>
                     </div>
 
+                    {/* TICKETS */}
                     <div className="booking-detail">
-                      <MapPin size={17} />
+                      <Ticket size={18} />
+
                       <div>
-                        <span>Booking reference</span>
+                        <span>Tickets booked</span>
+                        <strong>
+                          {booking.tickets}{" "}
+                          {booking.tickets === 1 ? "ticket" : "tickets"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    {/* REFERENCE */}
+                    <div className="booking-detail">
+                      <MapPin size={18} />
+
+                      <div>
+                        <span>Event reference</span>
                         <strong className="booking-reference">
                           {booking.event_id || "Unavailable"}
                         </strong>
                       </div>
                     </div>
 
+                    {/* TOTAL PRICE */}
                     <div className="booking-price">
                       <div>
                         <span>Total amount</span>
-                        <strong>₹{Number(booking.total_price || 0).toLocaleString("en-IN")}</strong>
+
+                        <strong>
+                          ₹
+                          {Number(
+                            booking.total_price || 0
+                          ).toLocaleString("en-IN")}
+                        </strong>
                       </div>
-                      <Receipt size={22} />
+
+                      <Receipt size={23} />
                     </div>
 
+                    {/* CANCEL BUTTON */}
                     {booking.status === "confirmed" && (
                       <button
                         className="booking-cancel-button"
@@ -214,24 +269,28 @@ function MyBookings() {
                         disabled={cancellingId === booking.id}
                       >
                         <XCircle size={17} />
+
                         {cancellingId === booking.id
                           ? "Cancelling..."
                           : "Cancel booking"}
                       </button>
                     )}
 
+                    {/* CANCELLED STATE */}
                     {booking.status === "cancelled" && (
                       <div className="cancelled-note">
                         <Clock3 size={16} />
                         This booking has been cancelled.
                       </div>
                     )}
+
                   </article>
                 </div>
               ))}
             </div>
           </>
         )}
+
       </div>
     </section>
   );

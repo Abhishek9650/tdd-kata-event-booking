@@ -1036,11 +1036,7 @@ function App() {
       </main>
 
       {/* MY BOOKINGS */}
-      {currentUser && (
-        <div id="my-bookings">
-          <MyBookings />
-        </div>
-      )}
+      {currentUser && <MyBookings />}
 
       {/* FOOTER */}
       <footer className="footer-section py-4">
@@ -1053,28 +1049,30 @@ function App() {
       {/* TICKET BOOKING MODAL */}
       {selectedEvent && (
         <div className="auth-overlay">
-          <div className="auth-card">
+          <div className="auth-card ss-booking-modal">
+            <div className="ss-modal-heading">
+              <span className="ss-modal-icon"><Ticket size={22} /></span>
+              <div><span className="ss-modal-kicker">RESERVE YOUR EXPERIENCE</span><h3 className="fw-bold mb-0">Book Your Tickets</h3></div>
+            </div>
             <button
-              className="auth-close"
+              className="auth-close ss-modal-close"
               onClick={() => setSelectedEvent(null)}
               disabled={bookingLoading}
             >
               ×
             </button>
 
-            <h3 className="fw-bold mb-2">Book Your Tickets</h3>
-
-            <h5 className="text-primary mb-3">
+            <h5 className="ss-booking-event-title mb-3">
               {selectedEvent.name}
             </h5>
 
-            <p className="text-secondary">
-              <MapPin size={16} className="me-2" />
+            <p className="ss-booking-meta">
+              <MapPin size={16} />
               {selectedEvent.venue}
             </p>
 
-            <p className="text-secondary">
-              <CalendarDays size={16} className="me-2" />
+            <p className="ss-booking-meta">
+              <CalendarDays size={16} />
               {formatEventDate(selectedEvent.date)}
             </p>
 
@@ -1098,7 +1096,7 @@ function App() {
               </small>
             </div>
 
-            <div className="bg-light rounded p-3 mb-3">
+            <div className="ss-price-summary mb-3">
               <div className="d-flex justify-content-between">
                 <span>Price per ticket</span>
                 <strong>₹{selectedEvent.price}</strong>
@@ -1114,7 +1112,7 @@ function App() {
               <div className="d-flex justify-content-between">
                 <strong>Total Amount</strong>
 
-                <strong className="text-primary">
+                <strong className="ss-total-price">
                   ₹
                   {Number(selectedEvent.price) *
                     Number(ticketCount || 0)}
@@ -1124,7 +1122,7 @@ function App() {
 
             {bookingMessage && (
               <div
-                className={`alert ${
+                className={`alert ss-booking-alert ${
                   bookingSuccess ? "alert-success" : "alert-danger"
                 }`}
               >
@@ -1133,7 +1131,7 @@ function App() {
             )}
 
             <button
-              className="btn btn-primary w-100 py-2"
+              className="ss-button ss-button-primary ss-confirm-booking w-100"
               disabled={
                 bookingLoading ||
                 bookingSuccess ||
