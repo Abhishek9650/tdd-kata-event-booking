@@ -2,15 +2,14 @@
 
 A full-stack event ticket booking platform built with **React, FastAPI,
 and MongoDB**. Discover events, book tickets, manage reservations, and
-administer event capacity through a responsive web application.
+administer event capacity through a web application.
 
 **Developed as part of the Incubyte Software Craftsperson Apprentice
 assessment (TDD Kata).**
 
-**Live Application:** https://tdd-kata-event-booking.vercel.app/
-<br>
-**GitHub Repository:**
-https://github.com/Abhishek9650/tdd-kata-event-booking
+-   **Live Application:** https://tdd-kata-event-booking.vercel.app/
+-   **GitHub Repository:**
+    https://github.com/Abhishek9650/tdd-kata-event-booking
 
 ------------------------------------------------------------------------
 
@@ -23,14 +22,43 @@ Users can register, log in, browse upcoming events, search for events,
 book multiple tickets, view their bookings, and cancel eligible
 reservations.
 
-Administrators have access to event management functionality, including
-creating, updating, deleting events, and managing event capacity.
+Administrators can create, update, and delete events and manage event
+capacity.
 
 The project emphasizes clean code, automated testing, backend
 validation, authentication, and an iterative Test-Driven Development
 workflow.
 
-## 2. Technology Stack
+## 2. Live Demo and Assessment Access
+
+**Live Application:** https://tdd-kata-event-booking.vercel.app/
+
+**GitHub Repository:**
+https://github.com/Abhishek9650/tdd-kata-event-booking
+
+### Administrator Demo Account
+
+A dedicated administrator account is intended for assessment and
+demonstration purposes.
+
+-   **Admin Email:** `adim@example.com`
+-   **Admin Password:** Admin12345
+
+The administrator dashboard allows evaluators to explore event
+management functionality, including:
+
+-   Creating events.
+-   Updating event details.
+-   Deleting events.
+-   Adding seats to existing events.
+-   Managing event capacity.
+
+**Security:** The demo password is intentionally not published in this
+public repository. Share it directly with the evaluator through an
+appropriate private channel. Verify the email spelling and confirm that
+this account can log in to the deployed application before submission.
+
+## 3. Technology Stack
 
 ### Backend
 
@@ -54,11 +82,16 @@ workflow.
 ### Development and Deployment
 
 -   Git and GitHub
--   Vercel --- Frontend deployment
--   Render --- Backend deployment
--   MongoDB Atlas --- Database hosting
+-   Vercel --- frontend deployment
+-   Render --- backend deployment
+-   MongoDB Atlas --- database hosting
 
-## 3. Features
+> **Assessment compliance note:** The assessment specifies Tailwind CSS.
+> The current frontend uses Bootstrap 5, so this is a known
+> technology-compliance gap. Bootstrap 5 should not be represented as
+> satisfying the Tailwind requirement.
+
+## 4. Features
 
 ### User Authentication
 
@@ -103,7 +136,7 @@ workflow.
 -   Manage event capacity.
 -   Add seats to existing events.
 
-## 4. Project Structure
+## 5. Project Structure
 
 ``` text
 tdd-kata-event-booking/
@@ -134,7 +167,7 @@ tdd-kata-event-booking/
 └── README.md
 ```
 
-## 5. Prerequisites
+## 6. Prerequisites
 
 Install the following before running the project:
 
@@ -143,7 +176,7 @@ Install the following before running the project:
 -   MongoDB Atlas account
 -   Git
 
-## 6. Installation and Setup
+## 7. Installation and Setup
 
 ### Backend Setup
 
@@ -171,7 +204,7 @@ cd backend
 python -m venv .venv
 ```
 
-5.  Activate the environment on Windows Git Bash:
+5.  Activate it on Windows Git Bash:
 
 ``` bash
 source .venv/Scripts/activate
@@ -203,13 +236,9 @@ credentials and secret keys.
 uvicorn app.main:app --reload
 ```
 
-Backend address:
+Backend address: `http://127.0.0.1:8000`
 
-`http://127.0.0.1:8000`
-
-Interactive API documentation:
-
-`http://127.0.0.1:8000/docs`
+Interactive API documentation: `http://127.0.0.1:8000/docs`
 
 ### Frontend Setup
 
@@ -241,7 +270,7 @@ npm run dev
 
 Open the local URL displayed by Vite in your browser.
 
-## 7. Testing
+## 8. Testing
 
 The backend uses **Pytest** for automated testing.
 
@@ -254,10 +283,13 @@ pytest -v
 ### Latest Recorded Test Results
 
 -   **66 tests passed** in the last recorded full-suite run.
--   An additional targeted add-seats test run reported **5 tests
-    passed**.
+-   A separate targeted add-seats test run reported **5 tests passed**.
 
-The test suite covers areas including:
+These are historical results from earlier runs, not confirmation of the
+current complete test suite. Run the full suite again before submission
+and update this section with the actual result.
+
+The test suite has covered areas including:
 
 -   Authentication and registration.
 -   User repositories.
@@ -269,15 +301,12 @@ The test suite covers areas including:
 -   Booking services and repositories.
 -   Event capacity management.
 
-Run the complete test suite again before submission to confirm the
-current total.
+## 9. Test-Driven Development
 
-## 8. Test-Driven Development
+The project uses the **Red-Green-Refactor** approach:
 
-The project follows the **Red-Green-Refactor** approach.
-
-1.  **Red:** Write a test that describes the expected behavior and
-    confirm that it fails.
+1.  **Red:** Write a test describing the expected behavior and confirm
+    that it fails.
 2.  **Green:** Implement the minimum functionality required to pass the
     test.
 3.  **Refactor:** Improve code structure and readability while keeping
@@ -286,7 +315,7 @@ The project follows the **Red-Green-Refactor** approach.
 Pytest is used to verify application behavior and reduce regressions
 during development.
 
-## 9. Database
+## 10. Database
 
 MongoDB Atlas is used as the persistent database.
 
@@ -299,10 +328,9 @@ The application stores:
 
 PyMongo is used to interact with MongoDB.
 
-## 10. Deployment
+## 11. Deployment
 
-The application is deployed using separate frontend and backend hosting
-services.
+The application uses separate frontend and backend hosting services.
 
   Component   Platform
   ----------- ---------------
@@ -310,15 +338,14 @@ services.
   Backend     Render
   Database    MongoDB Atlas
 
-**Live application:**\
-https://tdd-kata-event-booking.vercel.app/
+**Live application:** https://tdd-kata-event-booking.vercel.app/
 
 The frontend communicates with the deployed backend through a
 configurable API base URL.
 
-## 11. Application Screenshots
+## 12. Application Screenshots
 
-Screenshots of the actual running application can be added here.
+Add screenshots of the actual running application here.
 
 Suggested screenshots:
 
@@ -332,13 +359,14 @@ Suggested screenshots:
 8.  API documentation.
 9.  Successful test execution.
 
-Store screenshots in `docs/screenshots/` and add them using Markdown:
+Store screenshots in `docs/screenshots/` and reference them using
+Markdown:
 
 ``` markdown
 ![Event Dashboard](docs/screenshots/event-dashboard.png)
 ```
 
-## 12. My AI Usage
+## 13. My AI Usage
 
 ### AI Tools Used
 
@@ -380,9 +408,10 @@ development.
 These curated examples are not a substitute for the complete, unedited
 AI conversation history required by the assessment. Complete
 conversation exports should be included separately in the format
-requested by the assessment.
+requested by the assessment. Do not label curated prompts as original
+conversation transcripts.
 
-## 13. Version Control
+## 14. Version Control
 
 Git and GitHub are used to manage source code and track development
 progress.
@@ -390,23 +419,24 @@ progress.
 Descriptive commits document feature development, bug fixes, testing,
 and UI improvements.
 
-Repository:
+**Repository:** https://github.com/Abhishek9650/tdd-kata-event-booking
 
-https://github.com/Abhishek9650/tdd-kata-event-booking
+## 15. Future Improvements and Compliance Work
 
-## 14. Future Improvements
+Potential improvements and items requiring verification include:
 
-Potential improvements include:
-
+-   Aligning the frontend styling framework with the assessment's
+    Tailwind requirement.
+-   Verifying exact API paths and HTTP methods against the assessment
+    contract.
+-   Verifying unique event-code enforcement on creation and update.
 -   Strengthening concurrent booking and cancellation handling.
 -   Adding more comprehensive integration tests.
 -   Improving frontend responsiveness and accessibility.
--   Adding event categories and advanced filtering.
--   Improving error handling and API validation.
 -   Adding more detailed booking receipts.
 -   Expanding automated frontend testing.
 
-## 15. Assessment Submission
+## 16. Assessment Submission
 
   --------------------------------------------------------------------------------------------
   Item                                Details
