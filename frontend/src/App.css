@@ -241,3 +241,254 @@ body { background: var(--ss-bg); color: var(--ss-text); }
  .ss-my-bookings { padding:54px 0 60px; }
  .ss-booking-card .card-body { padding:20px !important; }
 }
+
+
+/* =========================================
+   SNAPSEAT — PREMIUM ADMIN DASHBOARD
+========================================= */
+
+#admin-dashboard {
+  color: #f5f3ff;
+}
+
+#admin-dashboard .section-subtitle {
+  color: #a78bfa;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+#admin-dashboard .section-title {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+#admin-dashboard .text-secondary {
+  color: #a7a3bd !important;
+}
+
+#admin-dashboard .badge.bg-dark {
+  background: linear-gradient(135deg, #30245f, #5636a5) !important;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Dashboard panels */
+#admin-dashboard .card {
+  background: linear-gradient(145deg, #17152f, #111126) !important;
+  color: #f5f3ff !important;
+  border: 1px solid rgba(167, 139, 250, 0.2) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25) !important;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+#admin-dashboard .card:hover {
+  border-color: rgba(167, 139, 250, 0.42) !important;
+}
+
+#admin-dashboard .card h5,
+#admin-dashboard .card h6 {
+  color: #ffffff !important;
+  font-weight: 750;
+}
+
+/* Form labels */
+#admin-dashboard .form-label {
+  color: #e8e3ff;
+  font-size: 14px;
+  font-weight: 650 !important;
+  margin-bottom: 9px;
+}
+
+/* Inputs and dropdowns */
+#admin-dashboard .form-control,
+#admin-dashboard .form-select {
+  background-color: #0e0d20 !important;
+  color: #ffffff !important;
+  border: 1px solid #343052 !important;
+  border-radius: 10px !important;
+  min-height: 46px;
+  padding: 11px 14px;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#admin-dashboard .form-control::placeholder {
+  color: #85819e !important;
+}
+
+#admin-dashboard .form-control:focus,
+#admin-dashboard .form-select:focus {
+  border-color: #9270ff !important;
+  box-shadow: 0 0 0 3px rgba(146, 112, 255, 0.16) !important;
+}
+
+#admin-dashboard .form-select option {
+  background: #17152f;
+  color: #ffffff;
+}
+
+#admin-dashboard input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+/* Create / update button */
+#admin-dashboard form button[type="submit"],
+#admin-dashboard .btn-primary {
+  background: linear-gradient(135deg, #7547ed, #5632c5) !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  min-height: 46px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#admin-dashboard form button[type="submit"]:hover,
+#admin-dashboard .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(117, 71, 237, 0.3);
+}
+
+/* Manage events table */
+#admin-dashboard .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e8e3ff;
+  --bs-table-border-color: rgba(167, 139, 250, 0.16);
+  color: #e8e3ff !important;
+  margin-bottom: 24px;
+  vertical-align: middle;
+}
+
+#admin-dashboard .table th {
+  color: #b8a8f4 !important;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  padding: 14px 10px;
+}
+
+#admin-dashboard .table td {
+  color: #e8e3ff !important;
+  padding: 14px 10px;
+}
+
+#admin-dashboard .table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+#admin-dashboard .table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
+
+#admin-dashboard .table strong,
+#admin-dashboard .table b {
+  color: #ffffff;
+}
+
+/* Table action buttons */
+#admin-dashboard .btn-outline-success {
+  color: #55d6a4 !important;
+  border-color: #328e70 !important;
+  background: rgba(50, 142, 112, 0.08) !important;
+}
+
+#admin-dashboard .btn-outline-primary {
+  color: #9c8aff !important;
+  border-color: #7356c8 !important;
+  background: rgba(115, 86, 200, 0.08) !important;
+}
+
+#admin-dashboard .btn-outline-danger {
+  color: #ff8296 !important;
+  border-color: #a84c60 !important;
+  background: rgba(168, 76, 96, 0.08) !important;
+}
+
+#admin-dashboard .btn-outline-success:hover,
+#admin-dashboard .btn-outline-primary:hover,
+#admin-dashboard .btn-outline-danger:hover {
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Refresh and secondary buttons */
+#admin-dashboard .btn-outline-secondary {
+  color: #c8c1e5 !important;
+  border-color: #51496f !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+#admin-dashboard .btn-outline-secondary:hover {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: #ffffff !important;
+}
+
+/* Alerts */
+#admin-dashboard .alert {
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+#admin-dashboard .alert-success {
+  background: rgba(22, 163, 117, 0.13);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #86efc1;
+}
+
+#admin-dashboard .alert-danger {
+  background: rgba(220, 38, 70, 0.13);
+  border-color: rgba(248, 113, 133, 0.3);
+  color: #fda4af;
+}
+
+/* Add seats modal */
+#admin-dashboard .modal-content {
+  background: #17152f;
+  color: #ffffff;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 18px;
+}
+
+#admin-dashboard .modal-header,
+#admin-dashboard .modal-footer {
+  border-color: rgba(167, 139, 250, 0.16);
+}
+
+#admin-dashboard .modal-title {
+  color: #ffffff;
+}
+
+#admin-dashboard .btn-close {
+  filter: invert(1);
+}
+
+/* Responsive layout */
+@media (max-width: 767px) {
+  #admin-dashboard {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  #admin-dashboard .card {
+    padding: 20px !important;
+  }
+
+  #admin-dashboard .table-responsive {
+    overflow-x: auto;
+  }
+
+  #admin-dashboard .table {
+    min-width: 560px;
+  }
+
+  #admin-dashboard .badge.bg-dark {
+    align-self: flex-start;
+  }
+}
