@@ -7,7 +7,8 @@ administer event capacity through a responsive web application.
 **Developed as part of the Incubyte Software Craftsperson Apprentice
 assessment (TDD Kata).**
 
-**Live Application:** https://tdd-kata-event-booking.vercel.app/\
+**Live Application:** https://tdd-kata-event-booking.vercel.app/
+<br>
 **GitHub Repository:**
 https://github.com/Abhishek9650/tdd-kata-event-booking
 
