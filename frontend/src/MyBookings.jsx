@@ -6,8 +6,12 @@ import {
   MapPin,
   XCircle,
   RefreshCw,
+  CheckCircle2,
+  Clock3,
+  Receipt,
 } from "lucide-react";
 import api from "./api";
+import "./MyBookings.css";
 
 function MyBookings() {
   const [bookings, setBookings] = useState([]);
@@ -22,14 +26,10 @@ function MyBookings() {
       setError("");
 
       const response = await api.get("/bookings/me");
-
-      setBookings(
-        Array.isArray(response.data) ? response.data : []
-      );
+      setBookings(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       setError(
-        err.response?.data?.detail ||
-          "Unable to load your bookings."
+        err.response?.data?.detail || "Unable to load your bookings."
       );
     } finally {
       setLoading(false);
@@ -40,7 +40,6 @@ function MyBookings() {
     fetchBookings();
   }, []);
 
-  // Cancel booking and refresh the application
   const cancelBooking = async (bookingId) => {
     const confirmed = window.confirm(
       "Are you sure you want to cancel this booking?"
@@ -54,22 +53,14 @@ function MyBookings() {
 
       await api.patch(`/bookings/${bookingId}/cancel`);
 
-      setMessage("Booking cancelled successfully!");
-
-      // Refresh the booking list
+      setMessage("Your booking has been cancelled successfully.");
       await fetchBookings();
 
-      // Refresh Eventify to display updated seat counts
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000);
-
+      // Refresh event availability after cancellation.
+      setTimeout(() => window.location.reload(), 1200);
     } catch (err) {
-      console.error("Cancellation error:", err.response || err);
-
       setMessage(
-        err.response?.data?.detail ||
-          "Unable to cancel this booking."
+        err.response?.data?.detail || "Unable to cancel this booking."
       );
     } finally {
       setCancellingId(null);
@@ -81,9 +72,7 @@ function MyBookings() {
 
     const parsed = new Date(date);
 
-    if (Number.isNaN(parsed.getTime())) {
-      return "Date unavailable";
-    }
+    if (Number.isNaN(parsed.getTime())) return "Date unavailable";
 
     return parsed.toLocaleString("en-IN", {
       dateStyle: "medium",
@@ -92,181 +81,158 @@ function MyBookings() {
   };
 
   return (
-    <section className="container py-5" id="my-bookings">
+    <section className="my-bookings-section" id="my-bookings">
+      <div className="container">
+        <div className="my-bookings-header">
+          <div>
+            <span className="bookings-eyebrow">YOUR SNAPSEAT ACCOUNT</span>
+            <h2 className="bookings-heading">My Bookings</h2>
+            <p className="bookings-description">
+              All your event tickets, together in one place.
+            </p>
+          </div>
 
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <p className="section-subtitle">YOUR TICKETS</p>
-          <h2 className="section-title">My Bookings</h2>
+          <button
+            className="bookings-refresh"
+            onClick={fetchBookings}
+            disabled={loading}
+          >
+            <RefreshCw size={17} className={loading ? "spin-icon" : ""} />
+            <span>Refresh</span>
+          </button>
         </div>
 
-        <button
-          className="btn btn-outline-primary rounded-pill"
-          onClick={fetchBookings}
-          disabled={loading}
-        >
-          <RefreshCw size={16} className="me-2" />
-          Refresh
-        </button>
-      </div>
+        {message && (
+          <div className="booking-notice">
+            {message}
+          </div>
+        )}
 
-      {/* Success or Error Message */}
-      {message && (
-        <div className="alert alert-info">
-          {message}
-        </div>
-      )}
+        {loading && (
+          <div className="bookings-loading">
+            <div className="spinner-border text-primary" role="status" />
+            <p>Loading your tickets...</p>
+          </div>
+        )}
 
-      {/* Loading */}
-      {loading && (
-        <div className="text-center py-5">
-          <div
-            className="spinner-border text-primary"
-            role="status"
-          />
+        {!loading && error && (
+          <div className="bookings-error">{error}</div>
+        )}
 
-          <p className="text-secondary mt-3">
-            Loading bookings...
-          </p>
-        </div>
-      )}
-
-      {/* Error */}
-      {!loading && error && (
-        <div className="alert alert-danger">
-          {error}
-        </div>
-      )}
-
-      {/* Empty State */}
-      {!loading && !error && bookings.length === 0 && (
-        <div className="text-center py-5 bg-light rounded-4">
-          <Ticket
-            size={50}
-            className="text-secondary mb-3"
-          />
-
-          <h5>No bookings yet</h5>
-
-          <p className="text-secondary">
-            Your booked tickets will appear here.
-          </p>
-        </div>
-      )}
-
-      {/* Booking Cards */}
-      {!loading && !error && bookings.length > 0 && (
-        <div className="row g-4">
-
-          {bookings.map((booking) => (
-            <div
-              className="col-md-6 col-lg-4"
-              key={booking.id}
-            >
-              <div className="card border-0 shadow-sm h-100 rounded-4">
-
-                <div className="card-body p-4">
-
-                  {/* Booking Header */}
-                  <div className="d-flex justify-content-between align-items-start mb-3">
-
-                    <div className="bg-primary-subtle rounded-3 p-3">
-                      <Ticket
-                        size={25}
-                        className="text-primary"
-                      />
-                    </div>
-
-                    <span
-                      className={`badge ${
-                        booking.status === "confirmed"
-                          ? "bg-success"
-                          : "bg-secondary"
-                      }`}
-                    >
-                      {booking.status}
-                    </span>
-
-                  </div>
-
-                  <h5 className="fw-bold mb-3">
-                    {booking.event_name}
-                  </h5>
-
-                  {/* Booking Details */}
-                  <p className="text-secondary mb-2">
-                    <CalendarDays
-                      size={16}
-                      className="me-2"
-                    />
-                    Booked: {formatDate(booking.booking_date)}
-                  </p>
-
-                  <p className="text-secondary mb-2">
-                    <Ticket
-                      size={16}
-                      className="me-2"
-                    />
-                    Tickets: {booking.tickets}
-                  </p>
-
-                  <p className="text-secondary mb-2">
-                    <MapPin
-                      size={16}
-                      className="me-2"
-                    />
-                    Event ID: {booking.event_id}
-                  </p>
-
-                  <hr />
-
-                  {/* Total Price */}
-                  <div className="d-flex justify-content-between mb-3">
-                    <span className="text-secondary">
-                      Total paid
-                    </span>
-
-                    <strong className="text-primary fs-5">
-                      ₹{booking.total_price}
-                    </strong>
-                  </div>
-
-                  {/* Cancel Button */}
-                  {booking.status === "confirmed" && (
-                    <button
-                      className="btn btn-outline-danger w-100 rounded-pill"
-                      onClick={() =>
-                        cancelBooking(booking.id)
-                      }
-                      disabled={cancellingId === booking.id}
-                    >
-                      <XCircle
-                        size={16}
-                        className="me-2"
-                      />
-
-                      {cancellingId === booking.id
-                        ? "Cancelling..."
-                        : "Cancel Booking"}
-                    </button>
-                  )}
-
-                  {/* Cancelled Status */}
-                  {booking.status === "cancelled" && (
-                    <div className="alert alert-secondary text-center mb-0">
-                      This booking has been cancelled.
-                    </div>
-                  )}
-
-                </div>
-              </div>
+        {!loading && !error && bookings.length === 0 && (
+          <div className="bookings-empty">
+            <div className="empty-ticket-icon">
+              <Ticket size={38} />
             </div>
-          ))}
+            <h3>No bookings yet</h3>
+            <p>
+              Your next great experience is waiting. Explore events and
+              book your first ticket!
+            </p>
+          </div>
+        )}
 
-        </div>
-      )}
+        {!loading && !error && bookings.length > 0 && (
+          <>
+            <div className="booking-count">
+              <span>
+                {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
+              </span>
+              <span className="booking-count-dot" />
+              <span>Your ticket collection</span>
+            </div>
 
+            <div className="row g-4">
+              {bookings.map((booking) => (
+                <div className="col-md-6 col-xl-4" key={booking.id}>
+                  <article className="snap-booking-card">
+                    <div className="booking-card-top">
+                      <div className="booking-ticket-icon">
+                        <Ticket size={24} />
+                      </div>
+
+                      <span
+                        className={`booking-status ${
+                          booking.status === "confirmed"
+                            ? "status-confirmed"
+                            : "status-cancelled"
+                        }`}
+                      >
+                        {booking.status === "confirmed" ? (
+                          <CheckCircle2 size={14} />
+                        ) : (
+                          <XCircle size={14} />
+                        )}
+                        {booking.status}
+                      </span>
+                    </div>
+
+                    <h3 className="booking-event-name">
+                      {booking.event_name || "Event booking"}
+                    </h3>
+
+                    <div className="booking-detail">
+                      <CalendarDays size={17} />
+                      <div>
+                        <span>Booking date</span>
+                        <strong>{formatDate(booking.booking_date)}</strong>
+                      </div>
+                    </div>
+
+                    <div className="booking-detail">
+                      <Ticket size={17} />
+                      <div>
+                        <span>Tickets booked</span>
+                        <strong>
+                          {booking.tickets} {booking.tickets === 1 ? "ticket" : "tickets"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="booking-detail">
+                      <MapPin size={17} />
+                      <div>
+                        <span>Booking reference</span>
+                        <strong className="booking-reference">
+                          {booking.event_id || "Unavailable"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="booking-price">
+                      <div>
+                        <span>Total amount</span>
+                        <strong>₹{Number(booking.total_price || 0).toLocaleString("en-IN")}</strong>
+                      </div>
+                      <Receipt size={22} />
+                    </div>
+
+                    {booking.status === "confirmed" && (
+                      <button
+                        className="booking-cancel-button"
+                        onClick={() => cancelBooking(booking.id)}
+                        disabled={cancellingId === booking.id}
+                      >
+                        <XCircle size={17} />
+                        {cancellingId === booking.id
+                          ? "Cancelling..."
+                          : "Cancel booking"}
+                      </button>
+                    )}
+
+                    {booking.status === "cancelled" && (
+                      <div className="cancelled-note">
+                        <Clock3 size={16} />
+                        This booking has been cancelled.
+                      </div>
+                    )}
+                  </article>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </section>
   );
 }
